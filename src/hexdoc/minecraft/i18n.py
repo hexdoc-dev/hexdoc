@@ -8,7 +8,7 @@ from collections.abc import Callable
 from functools import total_ordering
 from typing import Any, Self
 
-import langcodes
+from minecraft_to_bcp47 import MINECRAFT_TO_BCP47
 from pydantic import ValidationInfo, model_validator
 from pydantic.functional_validators import ModelWrapValidatorHandler
 
@@ -127,7 +127,7 @@ class I18n(ValidationContextModel):
 
         for resource_dir, lang_id, data in cls._load_lang_resources(loader):
             lang = lang_id.path
-            if not langcodes.tag_is_valid(lang):
+            if lang not in MINECRAFT_TO_BCP47:
                 modid = resource_dir.modid or lang_id.namespace
                 raise ValueError(
                     textwrap.dedent(f"""\
@@ -169,7 +169,7 @@ class I18n(ValidationContextModel):
         enabled: bool,
         lang: str,
     ) -> Self:
-        if not langcodes.tag_is_valid(lang):
+        if lang not in MINECRAFT_TO_BCP47:
             raise ValueError(f"Invalid lang: {lang}")
 
         lookup = dict[str, LocalizedStr]()

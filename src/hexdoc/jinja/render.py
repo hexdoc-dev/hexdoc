@@ -6,7 +6,6 @@ import shutil
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
-import langcodes
 from _hexdoc_favicons import Favicons
 from jinja2 import (
     BaseLoader,
@@ -18,6 +17,7 @@ from jinja2 import (
     TemplateNotFound,
 )
 from jinja2.sandbox import SandboxedEnvironment
+from minecraft_to_bcp47 import MINECRAFT_TO_BCP47
 
 from hexdoc.core import MinecraftVersion, Properties, ResourceLocation
 from hexdoc.core.properties import JINJA_NAMESPACE_ALIASES
@@ -191,6 +191,9 @@ def render_book(
 
     minecraft_version = MinecraftVersion.get()
 
+    if lang not in MINECRAFT_TO_BCP47:
+        raise ValueError(f"Invalid lang: {lang}")
+
     template_args |= {
         "props": props,
         "i18n": i18n,
@@ -201,7 +204,7 @@ def render_book(
         "version": version,
         "lang": lang,
         "lang_name": lang_name,
-        "lang_html": langcodes.standardize_tag(lang),
+        "lang_html": MINECRAFT_TO_BCP47[lang],
         "is_bleeding_edge": version.startswith("latest"),
         "favicons_html": favicons_html,
         "favicons_formats": favicons_formats,
