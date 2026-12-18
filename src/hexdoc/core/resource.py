@@ -116,8 +116,8 @@ class BaseResourceLocation:
         return cls(**match.groupdict())
 
     @classmethod
-    def model_validate(cls, value: Any, *, context: Any = None):
-        ta = TypeAdapter[BaseResourceLocation](cls)
+    def model_validate(cls, value: Any, *, context: Any = None) -> Any:
+        ta = TypeAdapter(cls)
         return ta.validate_python(value, context=context)
 
     @model_validator(mode="wrap")
