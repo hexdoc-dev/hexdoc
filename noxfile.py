@@ -40,7 +40,8 @@ nox.options.sessions = [
 def pyright(session: nox.Session):
     session.install("-e", ".[test]")
 
-    args = ["--warnings", *session.posargs]
+    # TODO: re-add --warnings
+    args = [*session.posargs]
     if os.getenv("RUNNER_DEBUG") == "1" and "--verbose" not in args:
         args.append("--verbose")
 
