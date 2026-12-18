@@ -117,7 +117,7 @@ class BaseResourceLocation:
 
     @classmethod
     def model_validate(cls, value: Any, *, context: Any = None):
-        ta = TypeAdapter(cls)
+        ta = TypeAdapter[BaseResourceLocation](cls)
         return ta.validate_python(value, context=context)
 
     @model_validator(mode="wrap")
